@@ -432,15 +432,41 @@ require('lazy').setup({
         end,
       })
 
-      -- Change diagnostic symbols in the sign column (gutter)
+      -- Inline diagnostics (Cursor-style): short virtual text + gutter signs.
+      -- Full message via `gl` or `K` when the cursor is on a diagnostic.
+      local diagnostic_signs = nil
       if vim.g.have_nerd_font then
         local signs = { ERROR = '', WARN = '', INFO = '', HINT = '' }
-        local diagnostic_signs = {}
+        diagnostic_signs = {}
         for type, icon in pairs(signs) do
           diagnostic_signs[vim.diagnostic.severity[type]] = icon
         end
-        vim.diagnostic.config { signs = { text = diagnostic_signs } }
       end
+      vim.diagnostic.config {
+        underline = true,
+        update_in_insert = false,
+        severity_sort = true,
+        signs = diagnostic_signs and { text = diagnostic_signs } or true,
+        virtual_text = {
+          source = 'if_many',
+          spacing = 2,
+          prefix = '●',
+          format = function(diagnostic)
+            local msg = diagnostic.message:gsub('%s+', ' ')
+            local max = 48
+            if #msg > max then
+              return msg:sub(1, max - 1) .. '…'
+            end
+            return msg
+          end,
+        },
+        float = {
+          source = true,
+          border = 'rounded',
+          header = '',
+          prefix = '',
+        },
+      }
 
       -- LSP servers and clients are able to communicate to each other what features they support.
       --  By default, Neovim doesn't support everything that is in the LSP specification.
@@ -725,10 +751,7 @@ require('lazy').setup({
     name = 'rose-pine',
     priority = 1000,
     config = function()
-      require('rose-pine').setup {
-        variant = 'moon',
-        dark_variant = 'moon',
-      }
+      require('rose-pine').setup {}
 
       vim.cmd.colorscheme 'rose-pine'
       vim.cmd.hi 'Comment gui=none'
@@ -960,7 +983,7 @@ vim.keymap.set('n', 'gr', vim.lsp.buf.references, { desc = 'Go to References' })
 vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, { desc = 'Go to Implementation' })
 vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, { desc = 'Rename Symbol' })
 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, { desc = 'Code Action' })
-vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'Hover Documentation' })
+-- K is set in configs/keymap.lua (diagnostic float on line, else LSP hover)
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
@@ -990,8 +1013,10 @@ vim.keymap.set('n', '<C-Down>', '<C-d>', { desc = 'Move half page down' })
 -- Ctrl+Up: Move half a page up (normal mode)
 vim.keymap.set('n', '<C-Up>', '<C-u>', { desc = 'Move half page up' })
 
--- Show diagnostic
-vim.keymap.set('n', 'gl', vim.diagnostic.open_float)
+-- Full diagnostic float (any time)
+vim.keymap.set('n', 'gl', function()
+  vim.diagnostic.open_float(nil, { scope = 'line', focus = false })
+end, { desc = 'Show line diagnostic' })
 
 vim.o.termguicolors = true
 vim.cmd 'colorscheme '

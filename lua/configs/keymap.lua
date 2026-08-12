@@ -51,8 +51,13 @@ vim.keymap.set('n', '<leader>a', '"_ciw<C-r>0<Esc>', {
 })
 
 vim.keymap.set('n', 'K', function()
-  vim.lsp.buf.signature_help()
-end, { desc = 'LSP Signature Help' })
+  local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
+  if #vim.diagnostic.get(0, { lnum = lnum }) > 0 then
+    vim.diagnostic.open_float(nil, { scope = 'cursor', focus = false })
+  else
+    vim.lsp.buf.hover()
+  end
+end, { desc = 'Hover Documentation / Diagnostic' })
 
 vim.keymap.set('n', '<Esc>', function()
   -- Clear the search result if any

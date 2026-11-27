@@ -742,22 +742,6 @@ require('lazy').setup({
     end,
   },
   {
-    -- You can easily change to a different colorscheme.
-    -- Change the name of the colorscheme plugin below, and then
-    -- change the command in the config to whatever the name of that colorscheme is.
-    -- If you want to see what colorschemes are already installed, you can use :Telescope colorscheme.
-    'rose-pine/neovim',
-    cond = not vim.g.vscode,
-    name = 'rose-pine',
-    priority = 1000,
-    config = function()
-      require('rose-pine').setup {}
-
-      vim.cmd.colorscheme 'rose-pine'
-      vim.cmd.hi 'Comment gui=none'
-    end,
-  },
-  {
     'nvim-mini/mini.surround',
     opts = {
       mappings = {
@@ -1019,7 +1003,9 @@ vim.keymap.set('n', 'gl', function()
 end, { desc = 'Show line diagnostic' })
 
 vim.o.termguicolors = true
-vim.cmd 'colorscheme '
+if not vim.g.vscode then
+  vim.cmd.colorscheme 'soshoku-washi'
+end
 
 -- autosave
 vim.api.nvim_create_autocmd({ 'FocusLost' }, {

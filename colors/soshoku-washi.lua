@@ -10,30 +10,30 @@ vim.o.termguicolors = true
 vim.g.colors_name = 'soshoku-washi'
 
 local c = {
-  bg = '#E8DEC8',
-  panel = '#DFD3BA',
-  elevated = '#EEE6D3',
-  line = '#DDD1B6',
-  hover = '#D5C8AB',
-  active = '#CBBD9E',
-  selection = '#D8C39E',
+  bg = '#DFD3BA',
+  panel = '#D5C8AB',
+  elevated = '#E8DEC8',
+  line = '#D9CDB2',
+  hover = '#CFC2A4',
+  active = '#C4B796',
+  selection = '#CDB682',
   border = '#C4B796',
-  border_soft = '#D2C6A8',
+  border_soft = '#CBC0A0',
   fg = '#2C2825',
   fg_strong = '#1A1715',
-  muted = '#5F574D',
-  subtle = '#7A7164',
-  faint = '#968C7B',
+  muted = '#554D43',
+  subtle = '#6F675A',
+  faint = '#8A8172',
   punct = '#5A5148',
-  red = '#9E4737',
+  red = '#913F2F',
   error = '#A83A2C',
-  green = '#4C6A3A',
+  green = '#425F2D',
   ochre = '#7F5110',
   amber = '#C98A2E',
   blue = '#2F5278',
   plum = '#7A4A6E',
   purple = '#5F4A7C',
-  teal = '#35665C',
+  teal = '#2F5E54',
   slate = '#476069',
   error_bg = '#EBCFBF',
   warn_bg = '#E6D3B0',
@@ -361,8 +361,8 @@ for group, spec in pairs(groups) do
 end
 
 local term = {
-  '#2C2825', '#9E4737', '#4C6A3A', '#7F5110', '#2F5278', '#7A4A6E', '#35665C', '#7A7164',
-  '#5F574D', '#B5503E', '#5F8046', '#9A7424', '#3F6A97', '#8E5A82', '#46786D', '#5A5148',
+  '#2C2825', '#913F2F', '#425F2D', '#7F5110', '#2F5278', '#7A4A6E', '#2F5E54', '#6F675A',
+  '#554D43', '#B5503E', '#5F8046', '#9A7424', '#3F6A97', '#8E5A82', '#46786D', '#5A5148',
 }
 for i, color in ipairs(term) do
   vim.g['terminal_color_' .. (i - 1)] = color

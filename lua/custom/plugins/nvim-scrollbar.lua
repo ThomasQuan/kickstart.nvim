@@ -1,15 +1,15 @@
 local colors = {
-  bg_highlight = '#1f1d2e',
-  love = '#eb6f92',
-  gold = '#f6c177',
-  rose = '#ebbcba',
-  iris = '#c4a7e7',
-  orange = '#f6c177',
-  error = '#eb6f92',
-  warning = '#f6c177',
-  info = '#c4a7e7',
-  hint = '#eb6f92',
-  purple = '#c4a7e7',
+  bg_highlight = '#1d1c19',
+  love = '#e82424',
+  gold = '#D9A24E',
+  rose = '#D9A0A8',
+  iris = '#D9A0A8',
+  orange = '#D9A24E',
+  error = '#e82424',
+  warning = '#D9A24E',
+  info = '#8ba4b0',
+  hint = '#5FC2AE',
+  purple = '#D9A0A8',
 }
 
 return {
